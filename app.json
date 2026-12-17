@@ -1,0 +1,73 @@
+{
+  "expo": {
+    "name": "Diário das Emoções",
+    "slug": "diario-das-emocoes",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "bundleIdentifier": "br.com.reability.diariodasemocoes",
+      "buildNumber": "1",
+      "supportsTablet": false,
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false,
+        "CFBundleDevelopmentRegion": "pt-BR"
+      }
+    },
+    "android": {
+      "package": "br.com.reability.diariodasemocoes",
+      "versionCode": 1,
+      "adaptiveIcon": {
+        "backgroundColor": "#FFFFFF",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "blockedPermissions": [
+        "android.permission.RECORD_AUDIO",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE"
+      ],
+      "predictiveBackGestureEnabled": false
+    },
+    "locales": {
+      "pt": "./locales/pt.json"
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "name": "Diário das Emoções",
+      "shortName": "Diário",
+      "themeColor": "#BF9000",
+      "backgroundColor": "#FFFFFF",
+      "lang": "pt-BR",
+      "output": "single",
+      "bundler": "metro"
+    },
+    "plugins": [
+      "expo-sharing",
+      "expo-font",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 200,
+          "backgroundColor": "#FFFFFF"
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "color": "#BF9000",
+          "icon": "./assets/android-icon-monochrome.png"
+        }
+      ],
+      [
+        "expo-local-authentication",
+        {
+          "faceIDPermission": "Usamos o Face ID apenas para proteger o acesso ao seu diário. O app nunca tem acesso aos seus dados biométricos."
+        }
+      ]
+    ]
+  }
+}

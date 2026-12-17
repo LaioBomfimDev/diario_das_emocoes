@@ -1,0 +1,4 @@
+{
+  "CFBundleDisplayName": "Diário das Emoções",
+  "NSFaceIDUsageDescription": "Usamos o Face ID apenas para proteger o acesso ao seu diário. O app nunca tem acesso aos seus dados biométricos."
+}
