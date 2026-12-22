@@ -19,6 +19,7 @@ export async function ensurePermission(): Promise<boolean> {
   if (Platform.OS === 'android') {
     await Notifications.setNotificationChannelAsync(CHANNEL, {
       name: 'Lembretes do diário e da medicação',
+      // eslint-disable-next-line import/namespace -- reexportado pelo pacote; o TypeScript confirma
       importance: Notifications.AndroidImportance.HIGH,
     });
   }

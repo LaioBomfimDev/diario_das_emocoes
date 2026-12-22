@@ -13,7 +13,8 @@
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false,
         "CFBundleDevelopmentRegion": "pt-BR"
-      }
+      },
+      "usesAppleSignIn": true
     },
     "android": {
       "package": "br.com.reability.diariodasemocoes",
@@ -33,16 +34,6 @@
     },
     "locales": {
       "pt": "./locales/pt.json"
-    },
-    "web": {
-      "favicon": "./assets/favicon.png",
-      "name": "Diário das Emoções",
-      "shortName": "Diário",
-      "themeColor": "#BF9000",
-      "backgroundColor": "#FFFFFF",
-      "lang": "pt-BR",
-      "output": "single",
-      "bundler": "metro"
     },
     "plugins": [
       "expo-sharing",
@@ -67,7 +58,10 @@
         {
           "faceIDPermission": "Usamos o Face ID apenas para proteger o acesso ao seu diário. O app nunca tem acesso aos seus dados biométricos."
         }
-      ]
-    ]
+      ],
+      "expo-web-browser",
+      "expo-apple-authentication"
+    ],
+    "scheme": "diarioemocoes"
   }
 }

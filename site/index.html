@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Diário das Emoções · Clínica Reability</title>
+<meta name="description" content="Diário de humor e emoções baseado na TCC e na neurociência, com estratégias de regulação emocional, checklist de medicação e indicadores do humor. Da Clínica Reability.">
+<link rel="icon" href="/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,700&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#BF9000;--goldt:#8F6C00;--soft:#B4965E;--gray:#717273;--ink:#2B2B2D;--mute:#6B6C6F;--card:#F7F3EA;--line:#E3DCCB;--char:#3A3B3E}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.6 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Merriweather,Georgia,serif;line-height:1.15;margin:0}
+a{color:var(--goldt)}
+.w{max-width:1100px;margin:0 auto;padding:0 20px}
+header{padding:20px 0 0}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700}
+.brand img{width:52px}
+.brand small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.bar{height:5px;margin-top:14px;background:linear-gradient(90deg,var(--gray) 0 42%,var(--soft) 42%)}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:center;padding:48px 0}
+.hero h1{font-size:clamp(36px,6vw,54px)}
+.hero h1 span{color:var(--gold)}
+.hero p{color:var(--mute);font-size:19px;max-width:52ch;margin:16px 0 26px}
+.stores{display:flex;flex-wrap:wrap;gap:12px}
+.store{display:inline-flex;flex-direction:column;justify-content:center;min-height:56px;padding:8px 22px;border-radius:14px;background:var(--char);color:#fff;text-decoration:none}
+.store small{font-size:12px;opacity:.8}.store b{font-size:18px}
+.note{font-size:14px;color:var(--mute);margin-top:10px}
+.phone{justify-self:center;width:min(300px,80vw);aspect-ratio:9/18;border-radius:38px;background:var(--char);padding:12px;box-shadow:0 20px 50px rgba(0,0,0,.18)}
+.scr{height:100%;border-radius:28px;background:#fff;padding:22px 16px;display:flex;flex-direction:column;gap:12px;overflow:hidden}
+.scr .q{background:var(--card);border-radius:14px;padding:12px;font-family:Merriweather,serif;font-size:14px;line-height:1.35}
+.scr .q b{display:block;font:700 11px "Nunito Sans";color:var(--goldt);margin-bottom:4px}
+.scr .lbl{font-size:12px;font-weight:700;display:flex;justify-content:space-between}
+.scr .lbl span{color:var(--goldt)}
+.scr .tr{height:6px;border-radius:3px;background:var(--line);position:relative}
+.scr .tr i{position:absolute;inset:0 auto 0 0;border-radius:3px;background:var(--gold)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips span{border:1.5px solid var(--line);border-radius:99px;padding:3px 10px;font-size:11px;font-weight:700}
+.chips .on{border-color:var(--gold);background:#FBF1D6}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.cal i{aspect-ratio:1;border-radius:5px}
+.v{background:var(--char);color:#fff;border-radius:14px;padding:12px}.v small{color:var(--gold);font-weight:700;font-size:11px}.v div{font:700 20px Merriweather}
+section{padding:56px 0}
+.alt{background:var(--card)}
+.feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
+.feat div{background:#fff;border-radius:18px;padding:22px}
+.alt .feat div{background:#fff}
+section:not(.alt) .feat div{background:var(--card)}
+.feat h3{font-size:18px;margin-bottom:6px}.feat p{margin:0;color:var(--mute);font-size:16px}
+h2{font-size:clamp(26px,4vw,34px)}
+.ind{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:24px}
+.ind div{border-left:4px solid var(--gold);padding:4px 0 4px 12px}.ind b{display:block}
+.priv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+.priv ul{margin:12px 0 0;padding-left:20px}.priv li{margin:6px 0}
+.warn{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:20px}
+footer{background:var(--char);color:#D6D3CC;padding:30px 0;font-size:15px}
+footer a{color:#fff}
+footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+.goldbar{background:var(--gold);color:#fff;text-align:center;padding:8px;font-size:14px}
+@media(max-width:820px){.hero,.priv{grid-template-columns:minmax(0,1fr)}.feat{grid-template-columns:minmax(0,1fr)}.ind{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header><div class="w">
+  <div class="brand"><img src="/logo.png" alt="Logo da Clínica Reability"><div>Reability<small>Reabilitação Neurológica</small></div></div>
+  <div class="bar"></div>
+</div></header>
+
+<main>
+<div class="w hero">
+  <div>
+    <h1>Diário das <span>Emoções</span></h1>
+    <p>Alguns minutos por dia para perceber o que você sente, entender seus pensamentos e escolher uma estratégia que ajude. Com o tempo, seus registros mostram como o seu humor está se comportando.</p>
+    <div class="stores">
+      <a class="store" href="#" aria-label="Disponível em breve na App Store"><small>Em breve na</small><b>App Store</b></a>
+      <a class="store" href="#" aria-label="Disponível em breve no Google Play"><small>Em breve no</small><b>Google Play</b></a>
+    </div>
+    <p class="note">Compra única, sem mensalidade. Entre com sua conta Google ou Apple.</p>
+  </div>
+  <div class="phone" aria-hidden="true"><div class="scr">
+    <div class="q"><b>Frase do dia</b>Pensamentos são hipóteses, não fatos. Você pode examiná-los.</div>
+    <div class="lbl">Humor <span>6 · estável</span></div><div class="tr"><i style="width:60%"></i></div>
+    <div class="lbl">Ansiedade <span>4 · leve</span></div><div class="tr"><i style="width:40%"></i></div>
+    <div class="chips"><span class="on">Calma</span><span class="on">Esperança</span><span>Tristeza</span><span class="on">Cansaço</span><span>Raiva</span></div>
+    <div class="lbl">Medicação <span>08:00 · tomei</span></div>
+    <div class="lbl">Calendário do humor</div><div class="cal"><i style="background:#E6CD73"></i><i style="background:#E6CD73"></i><i style="background:#8AA6E3"></i><i style="background:#E6CD73"></i><i style="background:#F3A06C"></i><i style="background:#E6CD73"></i><i style="background:#E6CD73"></i><i style="background:#E6CD73"></i><i style="background:#8AA6E3"></i><i style="background:#E6CD73"></i><i style="background:#E6CD73"></i><i style="background:#F3A06C"></i><i style="background:#E6CD73"></i><i style="background:#E6CD73"></i></div>
+    <div class="v"><small>Seu humor em 14 dias</small><div>Regulado</div></div>
+  </div></div>
+</div>
+
+<section class="alt"><div class="w">
+  <h2>Tudo o que você precisa para se observar com carinho</h2>
+  <div class="feat">
+    <div><h3>Registro do dia</h3><p>Humor, energia, ansiedade, sono, emoções e sinais no corpo, em poucos toques.</p></div>
+    <div><h3>Registro de pensamentos</h3><p>Modelo da TCC: situação, pensamento automático, armadilhas do pensamento e alternativa equilibrada.</p></div>
+    <div><h3>Estratégias de regulação</h3><p>Sugestões conforme o seu dia, com respiração guiada e a explicação de por que funcionam.</p></div>
+    <div><h3>Medicação em dia</h3><p>Checklist das doses e lembretes nos horários de cada medicamento.</p></div>
+    <div><h3>Calendário do humor</h3><p>Cada dia com a cor do seu humor, para enxergar padrões ao longo do mês.</p></div>
+    <div><h3>Resumo para a sessão</h3><p>Gere um PDF com seus registros e leve para conversar com o seu psicólogo.</p></div>
+  </div>
+</div></section>
+
+<section><div class="w">
+  <h2>Indicadores do humor</h2>
+  <p style="color:var(--mute);max-width:62ch">Calculados a partir dos seus registros no período escolhido. São um apoio ao autoconhecimento, não um diagnóstico.</p>
+  <div class="ind">
+    <div><b>Regulado</b>Humor na faixa estável, com pouca variação.</div>
+    <div><b>Oscilante</b>Mudanças grandes de um dia para o outro.</div>
+    <div><b>Rebaixado</b>Média do humor baixa no período.</div>
+    <div><b>Elevado</b>Humor e energia muito altos.</div>
+  </div>
+</div></section>
+
+<section class="alt"><div class="w priv">
+  <div>
+    <h2>Seus dados, protegidos</h2>
+    <ul>
+      <li>Registros guardados na sua conta, em servidor no Brasil, com acesso só seu.</li>
+      <li>Sem anúncios, sem rastreamento e sem venda de dados.</li>
+      <li>Bloqueio por Face ID, digital ou senha do celular.</li>
+      <li>Funciona sem internet e sincroniza depois.</li>
+      <li>Exporte ou exclua seus dados quando quiser.</li>
+    </ul>
+    <p><a href="/privacidade">Política de Privacidade</a> · <a href="/termos">Termos de Uso</a></p>
+  </div>
+  <div class="warn">
+    <h3 style="font-size:18px;margin-bottom:8px">Importante</h3>
+    <p style="margin:0 0 10px">O Diário das Emoções é uma ferramenta de autorregistro e psicoeducação. Não é psicoterapia, avaliação psicológica ou diagnóstico e não substitui o acompanhamento com psicólogo ou médico.</p>
+    <p style="margin:0">Se você estiver em sofrimento intenso ou pensar em se machucar, ligue para o <b>CVV no 188</b> (gratuito, 24 horas) ou para o <b>SAMU no 192</b>.</p>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="w">
+  <span><b style="color:#fff">Clínica Reability</b> · Responsável técnica: Denise Neves, psicóloga, CRP 03/10696</span>
+  <span>Suporte: (71) 99970-3912 · <a href="/privacidade">Privacidade</a> · <a href="/termos">Termos</a> · <a href="/excluir-conta">Excluir conta</a></span>
+</div></footer>
+<div class="goldbar">R. Simões Filho, 350 - Boa Vista, Catu - BA, 48110-000</div>
+</body>
+</html>

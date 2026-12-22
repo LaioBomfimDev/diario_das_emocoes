@@ -8,7 +8,7 @@ import { C, F } from '../theme';
 import { Btn, s } from '../ui';
 
 function Breathing() {
-  const scale = useRef(new Animated.Value(0.55)).current;
+  const [scale] = useState(() => new Animated.Value(0.55));
   const [label, setLabel] = useState('Pronto?');
   const [cycle, setCycle] = useState(0);
   const [running, setRunning] = useState(false);

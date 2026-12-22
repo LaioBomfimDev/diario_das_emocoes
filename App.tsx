@@ -8,7 +8,7 @@ import { AppState, Pressable, Text, View } from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { today } from './src/logic';
 import Calendar from './src/screens/Calendar';
-import { Lock, Onboarding } from './src/screens/Gate';
+import { Lock, Login, Onboarding } from './src/screens/Gate';
 import Insights from './src/screens/Insights';
 import Settings from './src/screens/Settings';
 import Strategies from './src/screens/Strategies';
@@ -24,7 +24,7 @@ const TABS: [Tab, string, string][] = [
 ];
 
 function Main() {
-  const { ready, settings } = useStore();
+  const { ready, settings, session, consented } = useStore();
   const [tab, setTab] = useState<Tab>('hoje');
   const [date, setDate] = useState(today());
   const [unlocked, setUnlocked] = useState(false);
@@ -41,13 +41,14 @@ function Main() {
   }, []);
 
   if (!ready) return null;
-  if (!settings.consent) return <SafeAreaView style={{ flex: 1, backgroundColor: C.bg }}><Onboarding /></SafeAreaView>;
+  if (!session) return <SafeAreaView style={{ flex: 1, backgroundColor: C.bg }}><Login /></SafeAreaView>;
+  if (!consented) return <SafeAreaView style={{ flex: 1, backgroundColor: C.bg }}><Onboarding /></SafeAreaView>;
   if (settings.lock && !unlocked) return <Lock onUnlock={() => setUnlocked(true)} />;
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: C.bg }} edges={['top', 'left', 'right']}>
       <View style={{ flex: 1 }}>
-        {tab === 'hoje' && <Today date={date} setDate={setDate} />}
+        {tab === 'hoje' && <Today key={date} date={date} setDate={setDate} />}
         {tab === 'estrategias' && <Strategies />}
         {tab === 'calendario' && <Calendar sel={date} setSel={setDate} goEdit={() => setTab('hoje')} />}
         {tab === 'indicadores' && <Insights />}

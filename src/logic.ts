@@ -20,9 +20,8 @@ export type Entry = {
   updated?: number;
 };
 export type Med = { id: string; nome: string; dose: string; hor: string[] };
+// Preferências deste aparelho (não vão para a nuvem)
 export type Settings = {
-  consent: boolean;
-  consentAt?: string;
   lock: boolean;
   dailyReminder: boolean;
   dailyTime: string; // HH:MM
@@ -30,7 +29,6 @@ export type Settings = {
 };
 
 export const DEFAULT_SETTINGS: Settings = {
-  consent: false,
   lock: false,
   dailyReminder: true,
   dailyTime: '21:00',

@@ -1,16 +1,21 @@
-// Ajustes: medicamentos, lembretes, bloqueio, backup, termos e apagar dados
+// Ajustes: conta, medicamentos, lembretes, bloqueio, exportação, termos e exclusão da conta
 import * as LocalAuthentication from 'expo-local-authentication';
 import React, { useState } from 'react';
 import { Alert, Linking, Platform, Pressable, ScrollView, Switch, Text, View } from 'react-native';
 
-const WEB = Platform.OS === 'web';
-import { exportBackup, pickBackup } from '../files';
+import { exportBackup } from '../files';
 import { PRIVACY, TERMS, LegalDoc } from '../legal';
 import { parseTimes } from '../logic';
 import { ensurePermission } from '../notify';
 import { useStore } from '../store';
 import { C } from '../theme';
 import { Btn, Card, Field, LegalModal, s } from '../ui';
+
+const WEB = Platform.OS === 'web';
+
+const TimeBtn = ({ t, f }: { t: string; f: () => void }) => (
+  <Pressable onPress={f} accessibilityLabel={t === '+' ? 'Aumentar' : 'Diminuir'} style={{ width: 44, height: 44, borderRadius: 22, borderWidth: 1.5, borderColor: C.line, alignItems: 'center', justifyContent: 'center' }}><Text style={{ fontSize: 20, color: C.ink }}>{t}</Text></Pressable>
+);
 
 function Toggle({ label, help, value, onChange }: { label: string; help?: string; value: boolean; onChange: (v: boolean) => void }) {
   return (
@@ -24,18 +29,17 @@ function Toggle({ label, help, value, onChange }: { label: string; help?: string
 function TimeStepper({ value, onChange }: { value: string; onChange: (v: string) => void }) {
   const [h, m] = value.split(':').map(Number);
   const set = (nh: number, nm: number) => onChange(`${String((nh + 24) % 24).padStart(2, '0')}:${String((nm + 60) % 60).padStart(2, '0')}`);
-  const B = ({ t, f }: { t: string; f: () => void }) => <Pressable onPress={f} style={{ width: 44, height: 44, borderRadius: 22, borderWidth: 1.5, borderColor: C.line, alignItems: 'center', justifyContent: 'center' }}><Text style={{ fontSize: 20, color: C.ink }}>{t}</Text></Pressable>;
   return (
     <View style={[s.row, { gap: 10 }]}>
-      <B t="−" f={() => set(h - 1, m)} /><B t="+" f={() => set(h + 1, m)} />
+      <TimeBtn t="−" f={() => set(h - 1, m)} /><TimeBtn t="+" f={() => set(h + 1, m)} />
       <Text style={{ fontSize: 22, fontWeight: '700', color: C.ink, minWidth: 70, textAlign: 'center' }}>{value}</Text>
-      <B t="−" f={() => set(h, m - 15)} /><B t="+" f={() => set(h, m + 15)} />
+      <TimeBtn t="−" f={() => set(h, m - 15)} /><TimeBtn t="+" f={() => set(h, m + 15)} />
     </View>
   );
 }
 
 export default function Settings() {
-  const { meds, setMeds, settings, updateSettings, entries, importAll, wipe } = useStore();
+  const { meds, setMeds, settings, updateSettings, entries, email, signOut, deleteAccount, syncing, unsynced, sync } = useStore();
   const [nome, setNome] = useState(''), [dose, setDose] = useState(''), [hor, setHor] = useState('');
   const [doc, setDoc] = useState<LegalDoc | null>(null);
 
@@ -56,22 +60,29 @@ export default function Settings() {
     if (r.success) updateSettings({ lock: true });
   };
 
-  const doImport = async () => {
-    try {
-      const data = await pickBackup(); if (!data) return;
-      const n = await importAll(data);
-      const t = `${n} registro${n === 1 ? '' : 's'} importado${n === 1 ? '' : 's'}.`; if (WEB) window.alert('Backup restaurado: ' + t); else Alert.alert('Backup restaurado', t);
-    } catch (e) { Alert.alert('Não foi possível restaurar', e instanceof Error ? e.message : 'Arquivo inválido.'); }
-  };
-
-  const doWipe = () => WEB ? (window.confirm('Apagar todos os dados deste navegador? Não é possível desfazer.') && wipe()) : Alert.alert('Apagar todos os dados?', 'Todos os registros, medicamentos e ajustes serão apagados deste aparelho. Não é possível desfazer. Se quiser guardar, faça um backup antes.', [
+  const doSignOut = () => Alert.alert('Sair da conta?', unsynced ? 'Há registros ainda não enviados por falta de conexão. Conecte-se à internet antes de sair para não perdê-los.' : 'Seus registros continuam guardados na sua conta.', [
     { text: 'Cancelar', style: 'cancel' },
-    { text: 'Apagar tudo', style: 'destructive', onPress: () => wipe() },
+    { text: 'Sair', style: 'destructive', onPress: () => signOut() },
+  ]);
+
+  const doDelete = () => Alert.alert('Excluir conta e todos os dados?', 'Sua conta, seus registros e seus medicamentos serão apagados definitivamente do servidor e deste aparelho. Não é possível desfazer. Se quiser guardar uma cópia, exporte seus dados antes.', [
+    { text: 'Cancelar', style: 'cancel' },
+    { text: 'Excluir definitivamente', style: 'destructive', onPress: async () => {
+      try { await deleteAccount(); } catch (e) { Alert.alert('Não foi possível excluir', e instanceof Error ? e.message : 'Tente novamente.'); }
+    } },
   ]);
 
   return (
     <ScrollView contentContainerStyle={s.pad} keyboardShouldPersistTaps="handled">
       <Text style={s.h1}>Ajustes</Text>
+
+      <Card style={{ gap: 6 }}>
+        <Text style={s.h2}>Conta</Text>
+        <Text style={s.body}>{email}</Text>
+        <Text style={s.hint}>{syncing ? 'Sincronizando…' : unsynced ? `${unsynced} alteração(ões) aguardando conexão para enviar.` : 'Tudo sincronizado com a sua conta.'}</Text>
+        {unsynced > 0 && <Btn title="Tentar enviar agora" kind="ghost" onPress={sync} />}
+        <Btn title="Sair da conta" kind="ghost" onPress={doSignOut} />
+      </Card>
 
       <Card>
         <Text style={s.h2}>Medicamentos</Text>
@@ -100,11 +111,10 @@ export default function Settings() {
       <Card>
         <Text style={s.h2}>Privacidade</Text>
         {!WEB && <Toggle label="Bloquear com Face ID, digital ou senha" help="Pede a verificação sempre que o app for aberto." value={settings.lock} onChange={toggleLock} />}
-        <Text style={s.hint}>{WEB ? 'No navegador, seus registros ficam salvos só neste navegador. Limpar os dados do navegador apaga os registros: faça backup com frequência.' : 'Seus registros ficam só neste aparelho. Faça backup para não perder ao trocar de celular.'}</Text>
+        <Text style={s.hint}>Seus registros ficam guardados na sua conta, num servidor no Brasil, acessíveis só a você. Você pode baixar uma cópia ou excluir tudo quando quiser.</Text>
         <View style={{ gap: 10 }}>
-          <Btn title="Fazer backup (salvar arquivo)" kind="ghost" onPress={() => exportBackup(entries, meds).catch(() => Alert.alert('Não foi possível criar o backup'))} />
-          <Btn title="Restaurar backup" kind="ghost" onPress={doImport} />
-          <Btn title="Apagar todos os dados" kind="danger" onPress={doWipe} />
+          <Btn title="Exportar meus dados (arquivo)" kind="ghost" onPress={() => exportBackup(entries, meds).catch(() => Alert.alert('Não foi possível exportar'))} />
+          <Btn title="Excluir minha conta e meus dados" kind="danger" onPress={doDelete} />
         </View>
       </Card>
 

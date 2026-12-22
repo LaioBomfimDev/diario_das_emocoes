@@ -1,5 +1,5 @@
 // Registro do dia: humor, emoções, corpo, medicação, pensamentos (TCC) e estratégias
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { KeyboardAvoidingView, Platform, Pressable, ScrollView, Text, View } from 'react-native';
 import { CORPO, DIST, EMO, QUOTES, ST } from '../content';
 import { addDays, blank, DoseStatus, Entry, fmtLong, L, MV, today } from '../logic';
@@ -21,7 +21,6 @@ export default function Today({ date, setDate }: { date: string; setDate: (d: st
   const [msg, setMsg] = useState('');
   const [qOff, setQOff] = useState(0);
 
-  useEffect(() => { setD(entries[date] ? { ...blank(date), ...entries[date] } : blank(date)); setMsg(''); }, [date]); // eslint-disable-line react-hooks/exhaustive-deps
   const up = (p: Partial<Entry>) => setD(x => ({ ...x, ...p }));
 
   const doses = useMemo(() => meds.flatMap(m => m.hor.map(h => ({ m, h, k: `${m.id}@${h}` }))).sort((a, b) => a.h.localeCompare(b.h)), [meds]);

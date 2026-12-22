@@ -1,5 +1,4 @@
 // PDF para a sessão e backup em arquivo (o usuário escolhe com quem compartilhar)
-import * as DocumentPicker from 'expo-document-picker';
 import { File, Paths } from 'expo-file-system';
 import * as Print from 'expo-print';
 import * as Sharing from 'expo-sharing';
@@ -57,13 +56,4 @@ export async function exportBackup(entries: Record<string, Entry>, meds: Med[]) 
   file.create();
   await file.write(json);
   await Sharing.shareAsync(file.uri, { mimeType: 'application/json', dialogTitle: 'Salvar backup', UTI: 'public.json' });
-}
-
-export async function pickBackup(): Promise<{ entries?: Record<string, Entry>; meds?: Med[] } | null> {
-  const r = await DocumentPicker.getDocumentAsync({ type: ['application/json', '*/*'], copyToCacheDirectory: true });
-  if (r.canceled || !r.assets?.length) return null;
-  const txt = Platform.OS === 'web' ? await (await fetch(r.assets[0].uri)).text() : await new File(r.assets[0].uri).text();
-  const data = JSON.parse(txt);
-  if (!data || data.app !== 'diario-das-emocoes') throw new Error('Arquivo não é um backup do Diário das Emoções.');
-  return data;
 }
